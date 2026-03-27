@@ -1,0 +1,25 @@
+commit	val_bpb	memory_gb	status	description
+1de9c2c	0.996269	44.0	keep	baseline
+7c8b8eb	1.001040	66.5	discard	increase depth from 8 to 10
+1aab3fa	0.995441	44.0	keep	increase LRs: matrix 0.06 embedding 0.8 unembedding 0.006
+a149cc5	0.996895	44.0	discard	push LRs too high: matrix 0.08 embedding 1.0 unembedding 0.008
+61dd480	0.991441	43.9	keep	halve total batch size from 2^19 to 2^18
+9930d4e	1.005552	22.2	discard	batch size 2^17 with device_batch=64 (too small)
+27708bf	0.988826	43.9	keep	increase warmdown ratio from 0.5 to 0.7
+a261fc0	0.988501	43.9	keep	increase warmdown ratio from 0.7 to 0.85
+e5bca6f	0.988366	43.9	keep	add 5% warmup ratio
+ed39070	0.993709	43.9	discard	increase weight decay from 0.2 to 0.4
+13bb77b	0.988792	43.9	discard	change window pattern from SSSL to SL
+f02186e	0.990219	43.9	discard	switch to all-long window pattern (L)
+ae731c5	0.983753	60.2	keep	increase depth from 8 to 9
+176bcac	0.985538	71.6	discard	increase aspect ratio from 64 to 72 (too much VRAM/slower)
+1094315	0.984895	48.9	discard	decrease aspect ratio from 64 to 56 (not enough capacity)
+ef0f568	0.991694	54.7	discard	reduce head_dim from 128 to 64
+3879187	0.987959	61.4	discard	switch MLP from ReLU^2 to SwiGLU
+c387ca3	0.987769	60.2	discard	increase logit softcap from 15 to 30
+cc513e2	0.984165	60.2	discard	increase logit softcap from 15 to 20
+f9c4c37	0.986168	71.6	discard	increase MLP expansion from 4x to 6x
+36031f8	0.984209	60.2	discard	change Adam beta1 from 0.8 to 0.9
+620c1f3	0.983719	60.2	keep	increase embedding LR from 0.8 to 1.2
+416836b	0.985110	60.2	discard	set final LR fraction to 0.1
+021b00d	0.990562	52.0	discard	multi-query attention (n_kv_head=1)
